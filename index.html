@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/logo.png">
+<meta name="description" content="Millets, stone ground flours, granola, seeds and herbal teas from Raaeshi’s Naturals, Ashok Vihar, Delhi.">
+<title>Raaeshi’s Naturals | Natural foods and herbal teas from Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--leaf:#1f3b2c;--kraft:#c69c6d;--paper:#fbfcf8;--sun:#f2b632;--berry:#8e2c52;--bar:#1f3b2c;--card:#fff;--tint:#f3f7ea;--soft:#eef3e4}
+:root[data-theme=dark]{color-scheme:dark;--leaf:#e4eedf;--paper:#121a15;--berry:#f0a3c0;--bar:#0c1510;--card:#1b261f;--tint:#16231b;--soft:#22302a;--kraft:#8a6c47}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:17px/1.6 Karla,sans-serif;background:var(--paper);color:var(--leaf)}
+h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.2rem,6vw,4rem)}h2{font-size:2rem;margin-bottom:16px}h3{font-size:1.05rem}
+img{max-width:100%;display:block}a{color:inherit}
+header{position:sticky;top:0;z-index:2;background:var(--bar);color:#fff;align-items:center;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:14px 5%}
+header strong{font-family:'Young Serif',serif}
+nav{display:flex;gap:18px}nav a{text-decoration:none}
+section{padding:56px 5%;max-width:1200px;margin:auto}
+.hero{text-align:center;padding-bottom:0}
+.hero p{max-width:36em;margin:16px auto 24px}
+.btn,button{display:inline-block;font:700 1rem Karla,sans-serif;background:var(--sun);color:#1f3b2c;border:0;border-radius:6px;padding:11px 20px;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.shelf{display:flex;justify-content:center;align-items:flex-end;margin-top:32px;border-bottom:18px solid var(--kraft)}
+.shelf img{width:33%;max-width:300px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{background:none;border:2px solid var(--leaf)}
+.filters button[aria-pressed=true]{background:var(--leaf);color:var(--paper)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:20px}
+article{background:var(--card);position:relative;border-bottom:8px solid var(--kraft);padding:12px;display:flex;flex-direction:column;gap:8px;text-align:center}
+article img{aspect-ratio:1;object-fit:contain;cursor:zoom-in}
+article button{margin-top:auto}
+dialog{margin:auto;border:0;padding:12px;max-width:min(92vw,640px)}
+dialog img{max-height:75vh;margin:0 auto 8px}
+.about{max-width:760px}.about p{margin-bottom:14px}
+form{display:grid;gap:12px;max-width:560px}
+label{display:grid;gap:4px;font-weight:700}
+input,textarea{font:inherit;padding:10px;border:2px solid var(--kraft);border-radius:6px;width:100%}
+footer{background:var(--bar);color:#fff;padding:32px 5%}
+
+body{background:linear-gradient(var(--tint),var(--paper) 600px) var(--paper)}
+.hero h1{margin-top:8px}.shelf img{transition:transform .25s}.shelf img:hover{transform:translateY(-10px)}
+article{border-radius:14px 14px 0 0;box-shadow:0 6px 20px #1f3b2c14;transition:transform .2s}article:hover{transform:translateY(-4px)}
+article p{font-size:.92rem}.price{font-weight:700;color:var(--berry);margin-top:auto}article button{margin-top:0}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}.tools input,.tools select{max-width:260px}
+select{font:inherit;padding:10px;border:2px solid var(--kraft);border-radius:6px}
+#fab{position:fixed;right:16px;bottom:16px;z-index:3;box-shadow:0 4px 16px #0004}
+#basket{width:min(92vw,440px);padding:20px;border-radius:14px}#basket li{display:flex;gap:8px;align-items:center;margin:8px 0}#basket li span{flex:1}#basket ul{padding:0}#basket button{padding:6px 12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:24px}.facts div{border-top:6px solid var(--sun);padding-top:10px}
+
+input,textarea,select{background:var(--card);color:var(--leaf)}
+dialog{background:var(--card);color:var(--leaf)}
+dialog::backdrop{background:#0008}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{height:36px;width:auto}.brand strong{font-size:1.1rem}
+nav{flex-wrap:wrap;align-items:center}
+#theme{padding:4px 10px;background:none;color:#fff;border:2px solid #fff6;font-size:1.1rem;line-height:1}
+.herologo{width:min(150px,38vw);height:auto;margin:0 auto 12px}
+.fav{position:absolute;top:8px;right:8px;z-index:1;margin:0;padding:2px 9px;font-size:1.25rem;line-height:1.3;background:var(--card);color:var(--berry);border:2px solid var(--kraft);border-radius:20px}
+article .fav{margin:0}
+article>img{background:#fff;border-radius:8px}
+.fav[aria-pressed=true]{background:var(--berry);color:#fff;border-color:var(--berry)}
+.kitchen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.kitchen .controls{display:grid;gap:12px}
+.kitchen .result{background:var(--soft);border-left:8px solid var(--sun);padding:18px 20px;border-radius:0 14px 14px 0}
+.kitchen .result dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0}.kitchen dt{font-weight:700}.kitchen dd{margin:0}
+.kitchen .result img{width:110px;float:right;margin:0 0 8px 12px}
+.note{font-size:.9rem;opacity:.85}
+.chatbox{max-width:680px;border:2px solid var(--kraft);border-radius:14px;background:var(--card);overflow:hidden}
+#chat{height:min(60vh,460px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;overflow-wrap:anywhere}
+.msg.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:2px}
+.msg.me{background:var(--leaf);color:var(--paper);align-self:flex-end;border-bottom-right-radius:2px}
+.msg ul{padding-left:1.1em;margin:4px 0 10px}.msg h3{margin-top:8px}
+.msg a{font-weight:700}
+#opts{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+#opts button{background:none;border:2px solid var(--leaf);color:var(--leaf);padding:7px 14px}
+#chatform{display:flex;gap:8px;padding:12px 16px;border-top:2px solid var(--kraft);max-width:none}
+#chatform input{flex:1}
+#restart{margin:12px 0 0;background:none;border:2px solid var(--leaf);color:var(--leaf)}
+@media(max-width:760px){.kitchen{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#home"><img src="images/logo-light.png" alt="" width="46" height="36"><strong>Raaeshi’s Naturals</strong></a>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#products">Products</a><a href="#kitchen">Millet cooker</a><a href="#planner">Diet planner</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch between light and dark">◐</button></nav></header>
+<main>
+<section class="hero" id="home">
+<img class="herologo" src="images/logo.png" alt="Raaeshi’s Naturals logo" width="150" height="119">
+<h1>Back to our roots</h1>
+<p>Millets, stone ground flours, millet-based pasta, granola, seeds, herbal teas and breakfast mixes from a family business in Ashok Vihar, Delhi, started in 2018.</p>
+<a class="btn" href="#products">See the products</a>
+<div class="shelf"><img src="images/ragi-flour.webp" alt="Ragi flour pack"><img src="images/noodles.webp" alt="Multi millet noodles pack"><img src="images/foxtail.webp" alt="Foxtail millet box"></div>
+</section>
+<section class="about" id="about">
+<h2>A mother’s answer to adulterated food</h2>
+<p>Raaeshi’s Naturals was born in 2018 from a mother’s search for food that was healthy for her children without giving up taste, at a time when adulteration is a serious worry in India.</p>
+<p>The name joins the names of the founders’ daughters, Raavie and Eshita.</p>
+<p>The aim is to rebuild a natural way of eating with traditional ingredients and forgotten herbs and foods.</p>
+<p>The motto is “Leading you to a better health”. The range runs from everyday staples such as millets and atta to breakfast mixes, granola, seeds and loose herbal teas.</p>
+<div class="facts"><div><h3>Rooted in tradition</h3><p>Millets, ragi, tulsi and other familiar ingredients, brought back into daily cooking.</p></div><div><h3>Made for busy mornings</h3><p>Granola, vermicelli and ready mixes shorten the time from shelf to plate.</p></div><div><h3>Based in Delhi</h3><p>Run from Ashok Vihar since 2018. Write or call with questions about any product.</p></div></div>
+</section>
+<section id="products">
+<h2>Our products</h2>
+<p>Search, sort and fill your basket, then send it as an enquiry. Prices are taken from the official shop listings and may change; confirm price, pack size and stock before ordering.</p><br>
+<div class="tools"><input id="q" type="search" placeholder="Search products" aria-label="Search products"><select id="sort" aria-label="Sort"><option value="">Featured order</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div>
+<div class="filters" id="filters"></div>
+<div id="grid"></div>
+</section>
+<section id="kitchen">
+<h2>Millet cooker</h2>
+<p>Pick a millet and how many cups you want to cook. You get a water amount and timings to start from.</p><br>
+<div class="kitchen">
+<div class="controls">
+<label>Millet<select id="kmillet"></select></label>
+<label>Cups of millet<input id="kcups" type="number" min="1" max="6" value="1" inputmode="numeric"></label>
+<p class="note">These are common starting points. If your pack has cooking instructions, follow those.</p>
+</div>
+<div class="result" id="kresult" role="status" aria-live="polite"></div>
+</div>
+</section>
+<section id="planner">
+<h2>Diet planner chat</h2>
+<p>Answer a few questions and get a week of meal ideas built around our products. It gives ideas only, never calorie targets or weight goals.</p><br>
+<div class="chatbox">
+<div id="chat" role="log" aria-live="polite" aria-label="Diet planner conversation"></div>
+<div id="opts"></div>
+<form id="chatform" autocomplete="off"><input id="chatin" aria-label="Type your answer" placeholder="Type your answer"><button>Send</button></form>
+</div>
+<button id="restart" type="button">Start again</button>
+</section>
+<section id="contact">
+<h2>Send an enquiry</h2>
+<p>Ashok Vihar, Delhi 110052<br><a href="tel:+917838020004">+91 78380 20004</a><br><a href="mailto:care@raaeshinaturals.com">care@raaeshinaturals.com</a></p><br>
+<form id="form">
+<label>Your name<input name="name" required></label>
+<label>Phone<input name="phone" type="tel" required pattern="[0-9+ ]{8,16}" title="8 to 16 digits, spaces or +"></label>
+<label>Products and message<textarea name="msg" id="msg" rows="5" required></textarea></label>
+<button>Open email to send</button>
+<p id="status" role="status"></p>
+</form>
+</section>
+</main>
+<footer>Raaeshi’s Naturals. <a href="https://raaeshinaturals.com/">Official shop</a>, <a href="https://www.instagram.com/raaeshinaturals/">Instagram</a>, <a href="https://www.facebook.com/raaeshisnaturals/">Facebook</a></footer>
+<button id="fab"></button>
+<dialog id="basket"><h2>Your basket</h2><ul></ul><p id="total"></p><br><button id="send">Add to enquiry form</button> <button id="close">Close</button></dialog>
+<dialog id="zoom"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const data={
+'Millets':['proso:Proso millet','kodo:Kodo millet','little:Little millet','foxtail:Foxtail millet','browntop:Brown top millet','barnyard:Barnyard millet'],
+'Flours':['multimillet-flour:Multi millet flour','beetroot-flour:Multigrain beetroot flour','oats-flour:Oats flour','spinach-flour:Spinach multigrain flour','barley-flour:Barley flour','ragi-flour:Ragi flour'],
+'Pasta and noodles':['macaroni:Multi millet macaroni','ragi-vermicelli:Finger millet vermicelli','moringa-vermicelli:Moringa vermicelli','quinoa-pasta:Quinoa pasta','multigrain-pasta:Multigrain pasta','noodles:Multi millet noodles'],
+'Granola':['peanut-granola:Peanut butter granola','millet-granola:Multi millet granola','fruit-granola:Fruit and nut granola','cocoa-granola:Cocoa granola','amaranth-granola:Amaranth granola'],
+'Seeds':['chia:Chia seeds','amaranth-seeds:Amaranth seeds','alfalfa:Alfalfa seeds','basil:Basil seeds','flax:Flax seeds','quinoa-seeds:Quinoa seeds','garden-cress:Garden cress (halim) seeds','pumpkin:Pumpkin seeds','sunflower:Sunflower seeds'],
+'Herbal teas':['chamomile-tea:Chamomile tea','lavender-tea:Lavender tea','blue-pea-tea:Blue pea tea','hibiscus-tea:Hibiscus herbal tea','rose-tea:Rose herbal tea','tulsi-tea:Tulsi green tea'],
+'Breakfast mixes':['pancake-mix:Multi millet pancake flour','chilla-mix:Multigrain chilla mix']};
+const $=s=>document.querySelector(s);
+const info={"proso": [250, "500g", "Small golden grains for upma, pulao or porridge."], "kodo": [215, "500g", "An earthy millet that can stand in for rice in pulao and khichdi."], "little": [215, "500g", "Fine grains suited to curd rice, khichdi and porridge."], "foxtail": [215, "500g", "A light, nutty millet for lemon rice, upma and salads."], "browntop": [250, "500g", "A hearty millet for khichdi and vegetable bowls."], "barnyard": [215, "500g", "Quick-cooking grains, popular for fasting-day dishes."], "multimillet-flour": [190, "500g", "Buckwheat, amaranth, water chestnut and sago for rotis and cheelas."], "beetroot-flour": [150, "500g", "Multigrain atta with dried beetroot for rosy parathas."], "oats-flour": [170, "500g", "Milled oats for pancakes, muffins and cookies."], "spinach-flour": [150, "500g", "Multigrain atta with dried spinach for green rotis."], "barley-flour": [0, "500g", "A single-grain flour for breads and rotis."], "ragi-flour": [140, "500g", "Finger millet flour for dosa, roti and halwa."], "macaroni": [210, "200g", "Millet macaroni with a tastemaker."], "ragi-vermicelli": [185, "200g", "Ragi sevai for upma or a sweet kheer."], "moringa-vermicelli": [185, "200g", "Vermicelli with moringa for a quick vegetable breakfast."], "quinoa-pasta": [350, "400g", "Quinoa pasta for your favourite sauce."], "multigrain-pasta": [310, "400g", "Wheat, ragi, bajra and jowar spirals, with no maida."], "noodles": [210, "195g", "Millet noodles with a tastemaker inside."], "peanut-granola": [415, "225g", "Crunchy peanut butter clusters for milk or yoghurt."], "millet-granola": [385, "225g", "Toasted millet crunch for breakfast or snacking."], "fruit-granola": [0, "225g", "Granola with fruit and nuts."], "cocoa-granola": [415, "225g", "A chocolatey bowl or topping."], "amaranth-granola": [195, "175g", "Fine, crisp amaranth to sprinkle or spoon."], "chia": [350, "250g", "Soak for puddings and drinks."], "amaranth-seeds": [0, "100g", "Cook into porridge or pop for laddoos."], "alfalfa": [399, "300g", "Sprout them for salads and wraps."], "basil": [275, "250g", "Soak and add to falooda or lemonade."], "flax": [225, "275g", "Roast and grind into atta or smoothies."], "quinoa-seeds": [300, "300g", "Rinse and cook for salads and bowls."], "garden-cress": [350, "300g", "Halim seeds, often used in laddoos."], "pumpkin": [325, "250g", "Roast for a crunchy snack or topping."], "sunflower": [275, "225g", "Add to trail mixes and baking."], "chamomile-tea": [475, "100g", "A floral cup for after dinner."], "lavender-tea": [440, "100g", "A fragrant infusion for a quiet moment."], "blue-pea-tea": [475, "100g", "Brews a vivid blue cup."], "hibiscus-tea": [165, "100g", "A tangy, ruby-red infusion."], "rose-tea": [150, "100g", "A gentle rose-petal cup."], "tulsi-tea": [180, "75g", "Tulsi blended with green tea."], "pancake-mix": [350, "250g", "Ragi, jowar, oats, jaggery and cocoa for pancakes."], "chilla-mix": [225, "250g", "Sorghum, dals, oats and barley for savoury chillas."]};
+const names=Object.fromEntries(Object.values(data).flat().map(x=>x.split(':')));
+let cat='All',bag={},favs={};try{favs=JSON.parse(localStorage.getItem('favs'))||{}}catch(e){}try{bag=JSON.parse(localStorage.getItem('bag'))||{}}catch(e){}
+function show(c){
+  cat=c;const q=$('#q').value.toLowerCase(),s=+$('#sort').value;
+  let l=Object.entries(data).filter(([k])=>c==='All'||c==='Favourites'||k===c).flatMap(([,v])=>v).map(x=>x.split(':')).filter(([f,n])=>(n+info[f][2]).toLowerCase().includes(q)&&(c!=='Favourites'||favs[f]));
+  if(s)l.sort(([a],[b])=>(!info[a][0])-(!info[b][0])||s*(info[a][0]-info[b][0]));
+  $('#grid').innerHTML=l.map(([f,n])=>{const [r,w,d]=info[f];return `<article><button type="button" class="fav" data-fav="${f}" aria-pressed="${!!favs[f]}" aria-label="Favourite: ${n}">${favs[f]?'♥':'♡'}</button><img src="images/${f}.webp" alt="${n}" loading="lazy" tabindex="0"><h3>${n}</h3><p>${d}</p><p class="price">${r?'₹'+r:'Price on enquiry'}${w?' | '+w:''}</p><button data-add="${f}">Add to basket</button></article>`}).join('')||'<p>'+(c==='Favourites'?'No favourites yet. Tap the heart on a product to save it here.':'No products match. Try another word or choose All.')+'</p>';
+  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===c));
+}
+function draw(){
+  const e=Object.entries(bag).filter(([f])=>names[f]);
+  $('#fab').textContent='Basket ('+e.reduce((a,[,n])=>a+n,0)+')';
+  $('#basket ul').innerHTML=e.map(([f,n])=>`<li><span>${names[f]} × ${n}</span><button data-f="${f}" data-d="-1" aria-label="One less">−</button><button data-f="${f}" data-d="1" aria-label="One more">+</button></li>`).join('')||'<li>Your basket is empty. Add a product to start.</li>';
+  const t=e.reduce((a,[f,n])=>a+info[f][0]*n,0),u=e.some(([f])=>!info[f][0]);
+  $('#total').textContent='Estimated total: ₹'+t+(u?' plus items priced on enquiry':'');
+  try{localStorage.setItem('bag',JSON.stringify(bag))}catch(x){}
+}
+function change(f,d){bag[f]=(bag[f]||0)+d;if(bag[f]<1)delete bag[f];draw()}
+['All','Favourites',...Object.keys(data)].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);$('#filters').append(b)});
+$('#q').oninput=$('#sort').onchange=()=>show(cat);
+show('All');draw();
+$('#fab').onclick=()=>$('#basket').showModal();
+$('#close').onclick=()=>$('#basket').close();
+$('#basket').addEventListener('click',e=>{const f=e.target.dataset.f;if(f)change(f,+e.target.dataset.d)});
+$('#send').onclick=()=>{
+  const l=Object.entries(bag).filter(([f])=>names[f]).map(([f,n])=>names[f]+' × '+n);
+  if(!l.length)return;
+  $('#msg').value=l.join('\n')+'\n'+$('#total').textContent;
+  $('#basket').close();$('#contact').scrollIntoView();
+};
+function zoom(i){$('#zoom img').src=i.src;$('#zoom img').alt=i.alt;$('#zoom').showModal()}
+$('#grid').onclick=e=>{
+  const f=e.target.dataset.add;
+  if(f){change(f,1);e.target.textContent='Added, add another'}
+  if(e.target.tagName==='IMG')zoom(e.target);
+  const v=e.target.closest('[data-fav]');if(v){const k=v.dataset.fav;if(favs[k])delete favs[k];else favs[k]=1;try{localStorage.setItem('favs',JSON.stringify(favs))}catch(x){}show(cat);const nb=document.querySelector('[data-fav="'+k+'"]');if(nb)nb.focus()}
+};
+$('#grid').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='IMG')zoom(e.target)};
+$('#form').onsubmit=e=>{
+  e.preventDefault();
+  const d=new FormData(e.target);
+  location.href='mailto:care@raaeshinaturals.com?subject='+encodeURIComponent('Website enquiry from '+d.get('name'))+'&body='+encodeURIComponent(d.get('msg')+'\nPhone: '+d.get('phone'));
+  $('#status').textContent='Press send in your email app. If nothing opened, email care@raaeshinaturals.com.';
+};
+
+/* ---------- theme ---------- */
+(function(){
+  const r=document.documentElement;let t=null;
+  try{t=localStorage.getItem('theme')}catch(e){}
+  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  const set=v=>{r.dataset.theme=v;document.querySelector('.herologo').src='images/'+(v==='dark'?'logo-light':'logo')+'.png';$('#theme').setAttribute('aria-pressed',v==='dark');try{localStorage.setItem('theme',v)}catch(e){}};
+  set(t);
+  $('#theme').onclick=()=>set(r.dataset.theme==='dark'?'light':'dark');
+})();
+
+/* ---------- millet cooker ---------- */
+const cook={
+ foxtail:{r:2.5,soak:'30 minutes',time:'15 to 18 minutes'},
+ kodo:{r:2.5,soak:'1 to 2 hours',time:'18 to 22 minutes'},
+ little:{r:2.5,soak:'30 minutes',time:'15 minutes'},
+ barnyard:{r:2,soak:'30 minutes',time:'10 to 12 minutes'},
+ proso:{r:2.5,soak:'30 minutes',time:'15 minutes'},
+ browntop:{r:3,soak:'4 hours or overnight',time:'25 to 30 minutes'}};
+(function(){
+  const sel=$('#kmillet');
+  Object.keys(cook).forEach(k=>sel.add(new Option(names[k],k)));
+  function go(){
+    const k=sel.value,c=Math.min(6,Math.max(1,Math.round(+$('#kcups').value)||1)),d=cook[k];
+    const w=Math.round(c*d.r*4)/4;
+    $('#kresult').innerHTML=`<img src="images/${k}.webp" alt="" width="110" height="110"><h3></h3><dl><dt>Water</dt><dd>${w} cups</dd><dt>Soak</dt><dd>${d.soak}, then drain</dd><dt>Simmer</dt><dd>${d.time}, covered, on low heat</dd><dt>Rest</dt><dd>10 minutes with the lid on, then fluff</dd></dl><button type="button" id="kadd">Add to basket</button>`;
+    $('#kresult h3').textContent=c+(c===1?' cup of ':' cups of ')+names[k];
+    $('#kadd').onclick=e=>{change(k,1);e.target.textContent='Added, add another'};
+  }
+  sel.onchange=$('#kcups').oninput=go;go();
+})();
+
+/* ---------- diet planner chat ---------- */
+const DIET_URL='https://raaeshinaturals.com/get-a-free-diet-plan/';
+const meals={
+ b:[['Ragi dosa with coconut chutney',['ragi-flour'],[]],['Foxtail millet vegetable upma',['foxtail'],[]],['Proso millet poha-style bowl with peas',['proso'],[]],['Multigrain chilla with mint chutney',['chilla-mix'],['gluten']],['Millet pancakes with fruit',['pancake-mix'],[]],['Amaranth granola with curd and fruit',['amaranth-granola'],['dairy','nuts']]],
+ l:[['Kodo millet pulao with chana',['kodo'],[]],['Multi millet roti with rajma',['multimillet-flour'],[]],['Quinoa and chickpea salad bowl',['quinoa-seeds'],[]],['Barnyard millet khichdi with vegetables',['barnyard'],[]],['Little millet curd rice with cucumber',['little'],['dairy']],['Spinach roti with dal and salad',['spinach-flour'],['gluten']]],
+ s:[['Roasted pumpkin seeds and a fruit',['pumpkin'],[]],['Sunflower seeds with roasted chana',['sunflower'],[]],['Alfalfa sprout chaat',['alfalfa'],[]],['Basil seed lemonade, no added sugar',['basil'],[]],['Fruit bowl with ground flax',['flax'],[]],['Chia soaked in coconut water with fruit',['chia'],[]]],
+ d:[['Brown top millet and moong dal khichdi',['browntop'],[]],['Foxtail millet vegetable soup',['foxtail'],[]],['Ragi roti with mixed sabzi',['ragi-flour'],[]],['Proso millet with sambar',['proso'],[]],['Little millet vegetable khichdi',['little'],[]],['Kodo millet vegetable pulao with raita',['kodo'],['dairy']]]};
+const slots=[['b','Breakfast'],['l','Lunch'],['s','Snack'],['d','Dinner']],days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const riskRe=/starv|purg|vomit|binge|anorex|bulimi|skip(ping)? (all )?(my )?meals|crash diet|\b\d{3,4} ?(k?cal|calories)\b|lose \d+ ?(kg|kilos?|pounds|lbs)|hate (my|being)|too fat|so fat|faint|dizzy|no food|stop eating|not eat(ing)?\b/i;
+let st={step:0,age:null,veg:'',allergies:[]};
+const chat=$('#chat'),opts=$('#opts');
+function say(text,cls){const d=document.createElement('div');d.className='msg '+(cls||'bot');d.textContent=text;chat.append(d);chat.scrollTop=chat.scrollHeight;return d}
+function offer(a){opts.innerHTML='';a.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>answer(t);opts.append(b)})}
+function stop(msg){
+  const d=say(msg);d.append(document.createElement('br'),document.createElement('br'));
+  const a=document.createElement('a');a.href=DIET_URL;a.target='_blank';a.rel='noopener';a.textContent='Ask the shop’s dietitians for a free diet plan';d.append(a);
+  st.step=99;opts.innerHTML='';chat.scrollTop=chat.scrollHeight;
+}
+function ask(){
+  if(st.step===0){say('Hi, I’m the planner. I’ll put together a week of meal ideas using our products. First, how old are you?');offer(['Under 18','18 or over'])}
+  else if(st.step===1){say('Do you have a medical condition, take regular medicines, are pregnant or breastfeeding, or have a past or present eating disorder?');offer(['Yes','No'])}
+  else if(st.step===2){say('Do you eat vegetarian or vegan food? Both plans use no eggs, meat or fish.');offer(['Vegetarian','Vegan'])}
+  else if(st.step===3){say('Any food allergies or intolerances? Pick one, or type several (gluten, nuts, dairy, soy). Type any other allergy too.');offer(['None','Gluten','Nuts','Dairy','Soy'])}
+}
+function parseAllergies(t){
+  const map=[[/^(gluten|wheat|celiac|coeliac)$/,'gluten'],[/^(nuts?|peanuts?|groundnuts?|almonds?|cashews?|walnuts?)$/,'nuts'],[/^(dairy|milk|lactose|curd|yoghurt|yogurt|paneer|ghee)$/,'dairy'],[/^(soy|soya)$/,'soy']];
+  const stop=/^(and|or|no|none|nil|nothing|allerg(y|ies|ic)|to|i|am|have|free|intoleran(t|ce)|a|my|is|are)$/;
+  const out=new Set();
+  for(const w of t.toLowerCase().split(/[^a-z]+/).filter(Boolean)){
+    if(stop.test(w))continue;
+    const m=map.find(([re])=>re.test(w));
+    if(!m)return null;out.add(m[1]);
+  }
+  return [...out];
+}
+function answer(text){
+  text=text.trim();if(!text||st.step===99)return;
+  say(text,'me');
+  if(riskRe.test(text)){stop('I’m sorry you’re going through that, and I don’t want to give you something that could hurt. Please talk to a doctor or dietitian, and someone you trust. If you feel unwell or faint, get medical help now.');return}
+  const t=text.toLowerCase();
+  if(st.step===0){
+    const n=parseInt(t.match(/\d+/)?.[0],10);
+    if(/under|below|younger|child|teen|minor/.test(t)||(n&&n<18)){stop('Growing bodies need advice made for them. Please plan meals with a parent and a doctor or dietitian.');return}
+    if(/18 or over|over|older|adult/.test(t)||n>=18){st.step=1;ask();return}
+    say('Please pick an option, or type your age.');return;
+  }
+  if(st.step===1){
+    if(/^(no|nope|n|none)\b/.test(t)){st.step=2;ask();return}
+    if(/^(yes|y|yeah)\b|diab|thyroid|pcos|pregnan|breastfe|kidney|heart|pressure|bp|medic|eating|disorder|condition|cancer|ulcer/.test(t)){stop('Your food needs should come from someone who knows your health history, so I won’t make a plan.');return}
+    say('Please answer Yes or No.');return;
+  }
+  if(st.step===2){
+    if(/vegan/.test(t)){st.veg='vegan';st.step=3;ask();return}
+    if(/veg/.test(t)){st.veg='vegetarian';st.step=3;ask();return}
+    say('Please pick Vegetarian or Vegan.');return;
+  }
+  if(st.step===3){
+    const a=parseAllergies(text);
+    if(a===null){stop('I can’t safely filter for that allergy. Please check with a dietitian and the shop.');return}
+    st.allergies=a;if(st.veg==='vegan'&&!a.includes('dairy'))a.push('dairy');
+    plan();
+  }
+}
+function plan(){
+  opts.innerHTML='';
+  const pools={};
+  for(const [k] of slots){pools[k]=meals[k].filter(m=>!m[2].some(x=>st.allergies.includes(x)))}
+  if(slots.some(([k])=>pools[k].length<3)){stop('Too many of my meal ideas contain what you need to avoid, so I can’t build a safe plan. Please check with a dietitian and the shop.');return}
+  const d=say('Here’s a week of meal ideas using our products.');
+  const prod=new Set(),box=document.createElement('div');box.className='msg bot';
+  days.forEach((day,i)=>{
+    const h=document.createElement('h3');h.textContent=day;const ul=document.createElement('ul');
+    slots.forEach(([k,label],j)=>{const m=pools[k][(i+j*2)%pools[k].length];m[1].forEach(p=>prod.add(p));const li=document.createElement('li');li.textContent=label+': '+m[0];ul.append(li)});
+    box.append(h,ul);
+  });
+  const note=document.createElement('p');note.className='note';
+  note.textContent='These are meal ideas, not medical or nutrition advice. Eat to your hunger, add vegetables, fruit, pulses and water, and check every pack label for allergens. Packs may be handled alongside gluten or nuts, so confirm with the shop first.';
+  box.append(note);chat.append(box);
+  st.prod=[...prod];offer(['Add these products to my basket','Start again']);
+  st.step=100;chat.scrollTop=chat.scrollHeight;
+}
+const _answer=answer;
+answer=function(text){
+  if(st.step===100){
+    say(text,'me');
+    if(/add/i.test(text)){st.prod.forEach(p=>{if(!bag[p])change(p,1)});say('Added '+st.prod.length+' products to your basket. Open Basket to review them.');offer(['Start again'])}
+    else restart();
+    return;
+  }
+  _answer(text);
+};
+function restart(){chat.innerHTML='';opts.innerHTML='';st={step:0,age:null,veg:'',allergies:[]};ask()}
+$('#chatform').onsubmit=e=>{e.preventDefault();const i=$('#chatin');const v=i.value;i.value='';answer(v)};
+$('#restart').onclick=restart;
+ask();
+
+</script>
+</body>
+</html>
